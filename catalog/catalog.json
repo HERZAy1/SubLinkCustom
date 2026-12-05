@@ -1,0 +1,1082 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-25T22:45:25Z",
+  "sets": [
+    {
+      "key": "loyalsoldier/private",
+      "name": "私网与局域网",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🏠",
+      "upstreamPath": "private.txt",
+      "delivery": "yaml-domain",
+      "notes": "上游是域名列表（+.local / +.lan 等），IP 段见 loyalsoldier/lancidr",
+      "entryCount": 132
+    },
+    {
+      "key": "loyalsoldier/lancidr",
+      "name": "局域网 IP 段",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🏠",
+      "upstreamPath": "lancidr.txt",
+      "delivery": "yaml-ipcidr",
+      "entryCount": 28
+    },
+    {
+      "key": "loyalsoldier/cncidr",
+      "name": "中国大陆 IP",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🇨🇳",
+      "upstreamPath": "cncidr.txt",
+      "delivery": "yaml-ipcidr",
+      "entryCount": 9665
+    },
+    {
+      "key": "loyalsoldier/telegramcidr",
+      "name": "Telegram IP 段",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "✈️",
+      "upstreamPath": "telegramcidr.txt",
+      "delivery": "yaml-ipcidr",
+      "entryCount": 12
+    },
+    {
+      "key": "loyalsoldier/reject",
+      "name": "广告与追踪拦截",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🛑",
+      "upstreamPath": "reject.txt",
+      "delivery": "yaml-domain",
+      "notes": "上游实测 204k 条 / 5.8 MB，客户端首次拉取较慢；只要广告拦截时更推荐 meta-rules/geosite-category-ads-all（8 KB）",
+      "entryCount": 203998
+    },
+    {
+      "key": "loyalsoldier/direct",
+      "name": "国内直连域名",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🧭",
+      "upstreamPath": "direct.txt",
+      "delivery": "yaml-domain",
+      "notes": "上游约 2.3 MB / 11 万条",
+      "entryCount": 110250
+    },
+    {
+      "key": "loyalsoldier/proxy",
+      "name": "海外代理域名",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🌐",
+      "upstreamPath": "proxy.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 27288
+    },
+    {
+      "key": "loyalsoldier/gfw",
+      "name": "GFW 名单",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🧱",
+      "upstreamPath": "gfw.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 4481
+    },
+    {
+      "key": "loyalsoldier/tld-not-cn",
+      "name": "非 CN 顶级域",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🏷️",
+      "upstreamPath": "tld-not-cn.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 829
+    },
+    {
+      "key": "loyalsoldier/apple",
+      "name": "Apple 服务域名",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🍎",
+      "upstreamPath": "apple.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 165
+    },
+    {
+      "key": "loyalsoldier/google",
+      "name": "Google 服务域名",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "🔍",
+      "upstreamPath": "google.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 112
+    },
+    {
+      "key": "loyalsoldier/icloud",
+      "name": "iCloud 域名",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "☁️",
+      "upstreamPath": "icloud.txt",
+      "delivery": "yaml-domain",
+      "entryCount": 52
+    },
+    {
+      "key": "loyalsoldier/applications",
+      "name": "进程名规则",
+      "source": "loyalsoldier",
+      "category": "base",
+      "icon": "⚙️",
+      "upstreamPath": "applications.txt",
+      "delivery": "yaml-classical",
+      "notes": "payload 是 PROCESS-NAME 规则，仅在桌面 / Android 客户端生效",
+      "entryCount": 98
+    },
+    {
+      "key": "meta-rules/geosite-cn",
+      "name": "CN 域名（geosite）",
+      "source": "meta-rules",
+      "category": "base",
+      "icon": "🇨🇳",
+      "upstreamPath": "geo/geosite/cn.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-geolocation-not-cn",
+      "name": "非 CN 域名（geosite）",
+      "source": "meta-rules",
+      "category": "base",
+      "icon": "🌏",
+      "upstreamPath": "geo/geosite/geolocation-!cn.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-category-ads-all",
+      "name": "广告拦截全量（geosite）",
+      "source": "meta-rules",
+      "category": "base",
+      "icon": "🛑",
+      "upstreamPath": "geo/geosite/category-ads-all.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geoip-cn",
+      "name": "CN IP（geoip）",
+      "source": "meta-rules",
+      "category": "base",
+      "icon": "🇨🇳",
+      "upstreamPath": "geo/geoip/cn.mrs",
+      "delivery": "mrs",
+      "behavior": "ipcidr"
+    },
+    {
+      "key": "blackmatrix7/YouTube",
+      "name": "YouTube",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "▶️",
+      "upstreamPath": "rule/Clash/YouTube/YouTube.yaml",
+      "delivery": "yaml-classical",
+      "notes": "blackmatrix7 的 YouTube 列表停在 2025-06，建议叠加 meta-rules/geosite-youtube 校正",
+      "overlays": [
+        "meta-rules/geosite-youtube"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 183
+    },
+    {
+      "key": "blackmatrix7/Netflix",
+      "name": "Netflix",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🎬",
+      "upstreamPath": "rule/Clash/Netflix/Netflix.yaml",
+      "delivery": "yaml-classical",
+      "notes": "域名列表偏旧，可叠加 meta-rules/geosite-netflix",
+      "overlays": [
+        "meta-rules/geosite-netflix"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 38
+    },
+    {
+      "key": "blackmatrix7/Disney",
+      "name": "Disney+",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🏰",
+      "upstreamPath": "rule/Clash/Disney/Disney.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-07-30",
+      "entryCount": 174
+    },
+    {
+      "key": "blackmatrix7/HBO",
+      "name": "HBO Max",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🐙",
+      "upstreamPath": "rule/Clash/HBO/HBO.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 48
+    },
+    {
+      "key": "blackmatrix7/PrimeVideo",
+      "name": "Prime Video",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "📺",
+      "upstreamPath": "rule/Clash/PrimeVideo/PrimeVideo.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 16
+    },
+    {
+      "key": "blackmatrix7/BiliBili",
+      "name": "哔哩哔哩",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "📺",
+      "upstreamPath": "rule/Clash/BiliBili/BiliBili.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 129
+    },
+    {
+      "key": "blackmatrix7/Bahamut",
+      "name": "巴哈姆特动画疯",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🎞️",
+      "upstreamPath": "rule/Clash/Bahamut/Bahamut.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 7
+    },
+    {
+      "key": "blackmatrix7/Spotify",
+      "name": "Spotify",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🎵",
+      "upstreamPath": "rule/Clash/Spotify/Spotify.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 30
+    },
+    {
+      "key": "blackmatrix7/Twitch",
+      "name": "Twitch",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🟣",
+      "upstreamPath": "rule/Clash/Twitch/Twitch.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 22
+    },
+    {
+      "key": "blackmatrix7/Emby",
+      "name": "Emby",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🎥",
+      "upstreamPath": "rule/Clash/Emby/Emby.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 52
+    },
+    {
+      "key": "blackmatrix7/TikTok",
+      "name": "TikTok",
+      "source": "blackmatrix7",
+      "category": "streaming",
+      "icon": "🎶",
+      "upstreamPath": "rule/Clash/TikTok/TikTok.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-10-16",
+      "entryCount": 35
+    },
+    {
+      "key": "meta-rules/geosite-youtube",
+      "name": "YouTube（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "streaming",
+      "icon": "▶️",
+      "upstreamPath": "geo/geosite/youtube.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-netflix",
+      "name": "Netflix（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "streaming",
+      "icon": "🎬",
+      "upstreamPath": "geo/geosite/netflix.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "blackmatrix7/OpenAI",
+      "name": "OpenAI",
+      "source": "blackmatrix7",
+      "category": "ai",
+      "icon": "🤖",
+      "upstreamPath": "rule/Clash/OpenAI/OpenAI.yaml",
+      "delivery": "yaml-classical",
+      "notes": "上游 2025-06 后未更新，建议叠加 meta-rules/geosite-openai",
+      "overlays": [
+        "meta-rules/geosite-openai"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 35
+    },
+    {
+      "key": "blackmatrix7/Claude",
+      "name": "Claude",
+      "source": "blackmatrix7",
+      "category": "ai",
+      "icon": "🧠",
+      "upstreamPath": "rule/Clash/Claude/Claude.yaml",
+      "delivery": "yaml-classical",
+      "notes": "上游条目很少（claude.ai 等），建议叠加 meta-rules/geosite-anthropic",
+      "overlays": [
+        "meta-rules/geosite-anthropic"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 3
+    },
+    {
+      "key": "blackmatrix7/Anthropic",
+      "name": "Anthropic",
+      "source": "blackmatrix7",
+      "category": "ai",
+      "icon": "🧠",
+      "upstreamPath": "rule/Clash/Anthropic/Anthropic.yaml",
+      "delivery": "yaml-classical",
+      "notes": "上游停在 2024-01 且仅 3 条，必须叠加 meta-rules/geosite-anthropic",
+      "overlays": [
+        "meta-rules/geosite-anthropic"
+      ],
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 3
+    },
+    {
+      "key": "blackmatrix7/Gemini",
+      "name": "Gemini",
+      "source": "blackmatrix7",
+      "category": "ai",
+      "icon": "✨",
+      "upstreamPath": "rule/Clash/Gemini/Gemini.yaml",
+      "delivery": "yaml-classical",
+      "notes": "可叠加 meta-rules/geosite-google-gemini",
+      "overlays": [
+        "meta-rules/geosite-google-gemini"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 13
+    },
+    {
+      "key": "blackmatrix7/Copilot",
+      "name": "GitHub Copilot",
+      "source": "blackmatrix7",
+      "category": "ai",
+      "icon": "🐙",
+      "upstreamPath": "rule/Clash/Copilot/Copilot.yaml",
+      "delivery": "yaml-classical",
+      "notes": "可叠加 meta-rules/geosite-github-copilot",
+      "overlays": [
+        "meta-rules/geosite-github-copilot"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 51
+    },
+    {
+      "key": "meta-rules/geosite-openai",
+      "name": "OpenAI（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "ai",
+      "icon": "🤖",
+      "upstreamPath": "geo/geosite/openai.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-anthropic",
+      "name": "Anthropic / Claude（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "ai",
+      "icon": "🧠",
+      "upstreamPath": "geo/geosite/anthropic.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-google-gemini",
+      "name": "Gemini（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "ai",
+      "icon": "✨",
+      "upstreamPath": "geo/geosite/google-gemini.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-github-copilot",
+      "name": "Copilot（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "ai",
+      "icon": "🐙",
+      "upstreamPath": "geo/geosite/github-copilot.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-perplexity",
+      "name": "Perplexity",
+      "source": "meta-rules",
+      "category": "ai",
+      "icon": "🔎",
+      "upstreamPath": "geo/geosite/perplexity.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "blackmatrix7/Telegram",
+      "name": "Telegram",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "✈️",
+      "upstreamPath": "rule/Clash/Telegram/Telegram.yaml",
+      "delivery": "yaml-classical",
+      "overlays": [
+        "meta-rules/geosite-telegram"
+      ],
+      "upstreamUpdatedAt": "2025-09-10",
+      "entryCount": 46
+    },
+    {
+      "key": "blackmatrix7/Twitter",
+      "name": "X / Twitter",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "🐦",
+      "upstreamPath": "rule/Clash/Twitter/Twitter.yaml",
+      "delivery": "yaml-classical",
+      "overlays": [
+        "meta-rules/geosite-twitter"
+      ],
+      "upstreamUpdatedAt": "2025-09-28",
+      "entryCount": 33
+    },
+    {
+      "key": "blackmatrix7/Discord",
+      "name": "Discord",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "💬",
+      "upstreamPath": "rule/Clash/Discord/Discord.yaml",
+      "delivery": "yaml-classical",
+      "overlays": [
+        "meta-rules/geosite-discord"
+      ],
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 29
+    },
+    {
+      "key": "blackmatrix7/Facebook",
+      "name": "Facebook",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "📘",
+      "upstreamPath": "rule/Clash/Facebook/Facebook.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 570
+    },
+    {
+      "key": "blackmatrix7/Instagram",
+      "name": "Instagram",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "📷",
+      "upstreamPath": "rule/Clash/Instagram/Instagram.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 4
+    },
+    {
+      "key": "blackmatrix7/Whatsapp",
+      "name": "WhatsApp",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "📞",
+      "upstreamPath": "rule/Clash/Whatsapp/Whatsapp.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 17
+    },
+    {
+      "key": "blackmatrix7/Reddit",
+      "name": "Reddit",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "🟠",
+      "upstreamPath": "rule/Clash/Reddit/Reddit.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 8
+    },
+    {
+      "key": "blackmatrix7/Line",
+      "name": "LINE",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "💚",
+      "upstreamPath": "rule/Clash/Line/Line.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 24
+    },
+    {
+      "key": "blackmatrix7/Threads",
+      "name": "Threads",
+      "source": "blackmatrix7",
+      "category": "social",
+      "icon": "🧵",
+      "upstreamPath": "rule/Clash/Threads/Threads.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 1
+    },
+    {
+      "key": "meta-rules/geosite-telegram",
+      "name": "Telegram（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "social",
+      "icon": "✈️",
+      "upstreamPath": "geo/geosite/telegram.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-twitter",
+      "name": "X / Twitter（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "social",
+      "icon": "🐦",
+      "upstreamPath": "geo/geosite/twitter.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-discord",
+      "name": "Discord（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "social",
+      "icon": "💬",
+      "upstreamPath": "geo/geosite/discord.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "blackmatrix7/Steam",
+      "name": "Steam",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🎮",
+      "upstreamPath": "rule/Clash/Steam/Steam.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-10-24",
+      "entryCount": 69
+    },
+    {
+      "key": "blackmatrix7/Epic",
+      "name": "Epic Games",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🕹️",
+      "upstreamPath": "rule/Clash/Epic/Epic.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 15
+    },
+    {
+      "key": "blackmatrix7/Xbox",
+      "name": "Xbox",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🟩",
+      "upstreamPath": "rule/Clash/Xbox/Xbox.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 42
+    },
+    {
+      "key": "blackmatrix7/PlayStation",
+      "name": "PlayStation",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🎮",
+      "upstreamPath": "rule/Clash/PlayStation/PlayStation.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 4
+    },
+    {
+      "key": "blackmatrix7/Nintendo",
+      "name": "Nintendo",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🔴",
+      "upstreamPath": "rule/Clash/Nintendo/Nintendo.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-05-04",
+      "entryCount": 126
+    },
+    {
+      "key": "blackmatrix7/Blizzard",
+      "name": "Blizzard",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "⚔️",
+      "upstreamPath": "rule/Clash/Blizzard/Blizzard.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-10-26",
+      "entryCount": 62
+    },
+    {
+      "key": "blackmatrix7/Riot",
+      "name": "Riot Games",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🎯",
+      "upstreamPath": "rule/Clash/Riot/Riot.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 55
+    },
+    {
+      "key": "blackmatrix7/Ubisoft",
+      "name": "Ubisoft",
+      "source": "blackmatrix7",
+      "category": "game",
+      "icon": "🎮",
+      "upstreamPath": "rule/Clash/Ubisoft/Ubisoft.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 1
+    },
+    {
+      "key": "meta-rules/geosite-steam",
+      "name": "Steam（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "game",
+      "icon": "🎮",
+      "upstreamPath": "geo/geosite/steam.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-epicgames",
+      "name": "Epic Games（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "game",
+      "icon": "🕹️",
+      "upstreamPath": "geo/geosite/epicgames.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-xbox",
+      "name": "Xbox（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "game",
+      "icon": "🟩",
+      "upstreamPath": "geo/geosite/xbox.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "blackmatrix7/GitHub",
+      "name": "GitHub",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🐙",
+      "upstreamPath": "rule/Clash/GitHub/GitHub.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-12",
+      "entryCount": 31
+    },
+    {
+      "key": "blackmatrix7/GitLab",
+      "name": "GitLab",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🦊",
+      "upstreamPath": "rule/Clash/GitLab/GitLab.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 6
+    },
+    {
+      "key": "blackmatrix7/Docker",
+      "name": "Docker Hub",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🐳",
+      "upstreamPath": "rule/Clash/Docker/Docker.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 7
+    },
+    {
+      "key": "blackmatrix7/Npmjs",
+      "name": "npm",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "📦",
+      "upstreamPath": "rule/Clash/Npmjs/Npmjs.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 3
+    },
+    {
+      "key": "blackmatrix7/Python",
+      "name": "Python / PyPI",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🐍",
+      "upstreamPath": "rule/Clash/Python/Python.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 6
+    },
+    {
+      "key": "blackmatrix7/Jetbrains",
+      "name": "JetBrains",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🧰",
+      "upstreamPath": "rule/Clash/Jetbrains/Jetbrains.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 14
+    },
+    {
+      "key": "blackmatrix7/Stackexchange",
+      "name": "Stack Exchange",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "📚",
+      "upstreamPath": "rule/Clash/Stackexchange/Stackexchange.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 20
+    },
+    {
+      "key": "blackmatrix7/Atlassian",
+      "name": "Atlassian",
+      "source": "blackmatrix7",
+      "category": "dev",
+      "icon": "🔷",
+      "upstreamPath": "rule/Clash/Atlassian/Atlassian.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 5
+    },
+    {
+      "key": "meta-rules/geosite-github",
+      "name": "GitHub（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "dev",
+      "icon": "🐙",
+      "upstreamPath": "geo/geosite/github.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "meta-rules/geosite-gitlab",
+      "name": "GitLab（geosite 每日更新）",
+      "source": "meta-rules",
+      "category": "dev",
+      "icon": "🦊",
+      "upstreamPath": "geo/geosite/gitlab.mrs",
+      "delivery": "mrs",
+      "behavior": "domain"
+    },
+    {
+      "key": "blackmatrix7/Amazon",
+      "name": "Amazon",
+      "source": "blackmatrix7",
+      "category": "shopping",
+      "icon": "🛒",
+      "upstreamPath": "rule/Clash/Amazon/Amazon.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 203
+    },
+    {
+      "key": "blackmatrix7/eBay",
+      "name": "eBay",
+      "source": "blackmatrix7",
+      "category": "shopping",
+      "icon": "🛍️",
+      "upstreamPath": "rule/Clash/eBay/eBay.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 44
+    },
+    {
+      "key": "blackmatrix7/Shopee",
+      "name": "Shopee",
+      "source": "blackmatrix7",
+      "category": "shopping",
+      "icon": "🛍️",
+      "upstreamPath": "rule/Clash/Shopee/Shopee.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 21
+    },
+    {
+      "key": "blackmatrix7/Shopify",
+      "name": "Shopify",
+      "source": "blackmatrix7",
+      "category": "shopping",
+      "icon": "🛒",
+      "upstreamPath": "rule/Clash/Shopify/Shopify.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 8
+    },
+    {
+      "key": "blackmatrix7/PayPal",
+      "name": "PayPal",
+      "source": "blackmatrix7",
+      "category": "finance",
+      "icon": "💳",
+      "upstreamPath": "rule/Clash/PayPal/PayPal.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 247
+    },
+    {
+      "key": "blackmatrix7/Stripe",
+      "name": "Stripe",
+      "source": "blackmatrix7",
+      "category": "finance",
+      "icon": "💰",
+      "upstreamPath": "rule/Clash/Stripe/Stripe.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 1
+    },
+    {
+      "key": "blackmatrix7/Binance",
+      "name": "Binance",
+      "source": "blackmatrix7",
+      "category": "finance",
+      "icon": "📈",
+      "upstreamPath": "rule/Clash/Binance/Binance.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 12
+    },
+    {
+      "key": "blackmatrix7/OKX",
+      "name": "OKX",
+      "source": "blackmatrix7",
+      "category": "finance",
+      "icon": "📊",
+      "upstreamPath": "rule/Clash/OKX/OKX.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 3
+    },
+    {
+      "key": "blackmatrix7/NYTimes",
+      "name": "纽约时报",
+      "source": "blackmatrix7",
+      "category": "news",
+      "icon": "📰",
+      "upstreamPath": "rule/Clash/NYTimes/NYTimes.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 16
+    },
+    {
+      "key": "blackmatrix7/BBC",
+      "name": "BBC",
+      "source": "blackmatrix7",
+      "category": "news",
+      "icon": "📻",
+      "upstreamPath": "rule/Clash/BBC/BBC.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 28
+    },
+    {
+      "key": "blackmatrix7/CNN",
+      "name": "CNN",
+      "source": "blackmatrix7",
+      "category": "news",
+      "icon": "📺",
+      "upstreamPath": "rule/Clash/CNN/CNN.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 6
+    },
+    {
+      "key": "blackmatrix7/36kr",
+      "name": "36氪",
+      "source": "blackmatrix7",
+      "category": "news",
+      "icon": "📰",
+      "upstreamPath": "rule/Clash/36kr/36kr.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 4
+    },
+    {
+      "key": "blackmatrix7/Notion",
+      "name": "Notion",
+      "source": "blackmatrix7",
+      "category": "office",
+      "icon": "📝",
+      "upstreamPath": "rule/Clash/Notion/Notion.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 6
+    },
+    {
+      "key": "blackmatrix7/Slack",
+      "name": "Slack",
+      "source": "blackmatrix7",
+      "category": "office",
+      "icon": "💼",
+      "upstreamPath": "rule/Clash/Slack/Slack.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 11
+    },
+    {
+      "key": "blackmatrix7/Teams",
+      "name": "Microsoft Teams",
+      "source": "blackmatrix7",
+      "category": "office",
+      "icon": "👥",
+      "upstreamPath": "rule/Clash/Teams/Teams.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 4
+    },
+    {
+      "key": "blackmatrix7/Dropbox",
+      "name": "Dropbox",
+      "source": "blackmatrix7",
+      "category": "office",
+      "icon": "📁",
+      "upstreamPath": "rule/Clash/Dropbox/Dropbox.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 17
+    },
+    {
+      "key": "blackmatrix7/Microsoft",
+      "name": "Microsoft",
+      "source": "blackmatrix7",
+      "category": "cloud",
+      "icon": "🪟",
+      "upstreamPath": "rule/Clash/Microsoft/Microsoft.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-12-08",
+      "entryCount": 670
+    },
+    {
+      "key": "blackmatrix7/Google",
+      "name": "Google",
+      "source": "blackmatrix7",
+      "category": "cloud",
+      "icon": "🔍",
+      "upstreamPath": "rule/Clash/Google/Google.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-05-12",
+      "entryCount": 701
+    },
+    {
+      "key": "blackmatrix7/Cloudflare",
+      "name": "Cloudflare",
+      "source": "blackmatrix7",
+      "category": "cloud",
+      "icon": "🟧",
+      "upstreamPath": "rule/Clash/Cloudflare/Cloudflare.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 65
+    },
+    {
+      "key": "blackmatrix7/DigitalOcean",
+      "name": "DigitalOcean",
+      "source": "blackmatrix7",
+      "category": "cloud",
+      "icon": "🌊",
+      "upstreamPath": "rule/Clash/DigitalOcean/DigitalOcean.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 4
+    },
+    {
+      "key": "blackmatrix7/Apple",
+      "name": "Apple",
+      "source": "blackmatrix7",
+      "category": "other",
+      "icon": "🍎",
+      "upstreamPath": "rule/Clash/Apple/Apple.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-10-26",
+      "entryCount": 33
+    },
+    {
+      "key": "blackmatrix7/Speedtest",
+      "name": "Speedtest",
+      "source": "blackmatrix7",
+      "category": "other",
+      "icon": "🚀",
+      "upstreamPath": "rule/Clash/Speedtest/Speedtest.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2026-09-28",
+      "entryCount": 8
+    },
+    {
+      "key": "blackmatrix7/Gitee",
+      "name": "Gitee",
+      "source": "blackmatrix7",
+      "category": "other",
+      "icon": "🟥",
+      "upstreamPath": "rule/Clash/Gitee/Gitee.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2024-01-08",
+      "entryCount": 2
+    },
+    {
+      "key": "blackmatrix7/AppleNews",
+      "name": "Apple News",
+      "source": "blackmatrix7",
+      "category": "other",
+      "icon": "📰",
+      "upstreamPath": "rule/Clash/AppleNews/AppleNews.yaml",
+      "delivery": "yaml-classical",
+      "upstreamUpdatedAt": "2025-06-06",
+      "entryCount": 2
+    }
+  ]
+}

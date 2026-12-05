@@ -1,0 +1,15 @@
+# 构建产物、本地数据与依赖：都不进版本库
+artifacts/
+node_modules/
+data/
+sublink-data/
+screenshots/
+*.log
+.DS_Store
+.env
+.env.local
+tmp-*
+
+# 只在本地用的工具：发版脚本、一次性运维脚本
+scripts/release.mjs
+deploy/docker-update.sh

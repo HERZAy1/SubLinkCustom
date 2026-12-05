@@ -1,0 +1,60 @@
+[Unit]
+# SubLinkCustom —— 订阅转换 / 规则编排服务（单文件 ESM bundle，运行时零 node_modules）
+# 部署手册见 /opt/sublink-custom/docs/deploy.md；安装请用 deploy/install.sh，不要手工改本文件的路径。
+Description=SubLinkCustom subscription & rule-set service
+Documentation=file:///opt/sublink-custom/docs/deploy.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sublink
+Group=sublink
+WorkingDirectory=/opt/sublink-custom
+EnvironmentFile=/etc/sublink-custom.env
+# NODE_ENV 只影响运行时提示；真正生效的配置全部走 /etc/sublink-custom.env
+Environment=NODE_ENV=production
+# 提前给出可读的失败原因（dist/server.mjs 缺失时 systemd 只会报 203/EXEC）
+ExecStartPre=/bin/sh -c 'test -r /opt/sublink-custom/dist/server.mjs'
+ExecStart=/usr/local/bin/node dist/server.mjs
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sublink-custom
+LimitNOFILE=8192
+
+# ---------------------------------------------------------------------------
+# 加固。注意两个刻意没有打开的开关：
+#   1) MemoryDenyWriteExecute —— V8 的 JIT 需要 RWX 内存，打开后 node 必然崩溃。
+#   2) StateDirectory —— 数据目录由 install.sh 用固定属主创建，避免 unit 隐式接管。
+# 另外 RestrictAddressFamilies 按部署要求未包含 AF_NETLINK；若日志出现 DNS 解析
+# EAFNOSUPPORT（少数 glibc 环境下 getaddrinfo 会走 netlink），把 AF_NETLINK 加回来。
+# ---------------------------------------------------------------------------
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sublink-custom
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RemoveIPC=true
+
+# 内存保护（2 核 / 929MB，机器上还跑着别人的 python 进程）：
+# 需要硬上限时取消注释；heap 上限不要超过 ~512M，否则 systemd 的 OOM 会先杀掉别的进程。
+#MemoryMax=640M
+#MemoryHigh=512M
+# 让内核优先杀本服务而不是别人的进程（可选）：
+#OOMScoreAdjust=200
+
+[Install]
+WantedBy=multi-user.target

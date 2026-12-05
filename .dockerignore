@@ -1,0 +1,20 @@
+# 构建上下文瘦身：镜像里真正需要的只有 src/ scripts/ catalog/ 与依赖清单。
+# 注意不要排除 deploy/ —— 运行阶段要 COPY 里面的 docker-entrypoint.sh。
+.git
+.github
+node_modules
+artifacts
+data
+sublink-data
+IPDatabase
+tmp-*
+screenshots
+*.log
+*.tar.gz
+fixtures
+test
+docs
+catalog/*.md
+.dockerignore
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,9 @@
+# pnpm 工作区与构建设置。
+# 注意：pnpm >= 10 不再读取 package.json 里的 "pnpm" 字段，构建脚本白名单写在这里；
+# 字段名是 allowBuilds（对象形式），不是旧版的 onlyBuiltDependencies。
+packages:
+  - '.'
+
+# esbuild 需要在安装时执行 postinstall 来校验/落位二进制
+allowBuilds:
+  esbuild: true

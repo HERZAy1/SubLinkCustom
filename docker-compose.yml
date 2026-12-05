@@ -1,0 +1,51 @@
+# SubLinkCustom 的 Docker Compose 模板
+#
+# 用法：
+#   cp deploy/docker.env.example .env      # 填 APP_PASSWORD / APP_SECRET
+#   docker compose up -d                   # 想用现成镜像就设 SUBLINK_IMAGE
+#   docker compose logs -f
+#   curl -fsS http://127.0.0.1:8080/healthz
+#
+# 安全默认：只绑回环、只读根文件系统、丢弃全部 capability、非 root 运行。
+# 对公网开放时请在前面加一层 TLS 反代（Caddy/nginx），并把 TRUST_PROXY 设为 1。
+
+services:
+  sublink-custom:
+    # 用别人构建好的镜像时设置 SUBLINK_IMAGE=tommykon/sublink-custom:<tag>
+    image: ${SUBLINK_IMAGE:-tommykon/sublink-custom:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sublink-custom
+    restart: unless-stopped
+    # 让 PID 1 正确处理信号与僵尸进程（node 自己不会 reap）
+    init: true
+    ports:
+      # 默认只绑回环：宿主机上的反代去连 127.0.0.1:8080。
+      # 要换端口/直接对外暴露，就设 SUBLINK_HOST_PORT / SUBLINK_BIND_ADDR（见 deploy/docker.env.example）。
+      - "${SUBLINK_BIND_ADDR:-127.0.0.1}:${SUBLINK_HOST_PORT:-8080}:8080"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      DATA_DIR: /var/lib/sublink-custom
+      APP_PASSWORD: ${APP_PASSWORD:?请先在 .env 里设置 APP_PASSWORD（≥12 字符）}
+      APP_SECRET: ${APP_SECRET:?请先在 .env 里设置 APP_SECRET（openssl rand -hex 32）}
+      # 反向代理后面填 https://域名；填 https 地址会自动进入「公网模式」（弱口令拒绝启动）
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      # 只有部署在反代后面才设 1：开了才采信 x-forwarded-for/x-forwarded-proto
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - sublink-data:/var/lib/sublink-custom
+    # 根文件系统只读：整个服务只往数据卷里写
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  sublink-data:

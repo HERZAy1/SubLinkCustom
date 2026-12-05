@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="SubLinkCustom 机场订阅重组与 mihomo 分流">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="55%" stop-color="#0b1320"/>
+      <stop offset="100%" stop-color="#0e1b2c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b3d57"/>
+      <stop offset="100%" stop-color="#16243a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <ellipse cx="1010" cy="150" rx="330" ry="250" fill="url(#glow)"/>
+
+  <g stroke="#16243a" stroke-width="1" opacity="0.7">
+    <path d="M0 52 H1280"/>
+    <path d="M0 288 H1280"/>
+    <path d="M64 0 V340"/>
+    <path d="M1216 0 V340"/>
+  </g>
+
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif">
+    <text x="96" y="96" font-size="12.5" letter-spacing="3.4" fill="#5b7089">SELF-HOSTED · MIHOMO SUBSCRIPTION</text>
+    <text x="94" y="176" fill="#f8fafc" font-size="64" font-weight="700" letter-spacing="-1.4">SubLinkCustom</text>
+    <text x="98" y="214" fill="#94a3b8" font-size="19" letter-spacing="0.6">机场订阅重组 · 按 App 分流</text>
+    <rect x="96" y="242" width="64" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="96" y="284" fill="#cbd5e1" font-size="17.5">把 N 份订阅拆成节点，再按你勾的规则拼回一份瘦配置</text>
+  </g>
+
+  <!-- 右侧：订阅 → 生成 → 客户端 的迷你示意图 -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif">
+    <rect x="798" y="42" width="404" height="256" rx="16" fill="#080d16" stroke="url(#cardStroke)"/>
+
+    <g font-size="11.5">
+      <rect x="826" y="64" width="104" height="26" rx="7" fill="#101c2c" stroke="#23344b"/>
+      <text x="838" y="81" fill="#8fa6bf">机场 A · 88 节点</text>
+
+      <rect x="944" y="64" width="104" height="26" rx="7" fill="#101c2c" stroke="#23344b"/>
+      <text x="956" y="81" fill="#8fa6bf">机场 B · 32 节点</text>
+
+      <rect x="1062" y="64" width="112" height="26" rx="7" fill="#101c2c" stroke="#23344b"/>
+      <text x="1074" y="81" fill="#8fa6bf">机场 C · 28 节点</text>
+    </g>
+
+    <g stroke="#2b3d57" stroke-width="1.2" fill="none">
+      <path d="M878 90 C878 112 1018 112 1018 132"/>
+      <path d="M996 90 C996 112 1018 118 1018 132"/>
+      <path d="M1118 90 C1118 112 1018 112 1018 132"/>
+    </g>
+    <path d="M1018 132 l-5 -7 h10 z" fill="#38bdf8"/>
+
+    <text x="1018" y="160" font-size="12.5" fill="#64748b" text-anchor="middle" letter-spacing="0.4">合并 · 去重 · 分组</text>
+
+    <g font-family="'Cascadia Code', 'Consolas', 'SFMono-Regular', monospace" font-size="11.5">
+      <text x="826" y="192" fill="#7dd3fc">proxy-groups:</text>
+      <text x="840" y="212" fill="#94a3b8">- name: <tspan fill="#a7f3d0">&#128250; YouTube</tspan></text>
+      <text x="854" y="231" fill="#94a3b8">proxies: [<tspan fill="#fcd34d">机场A</tspan>, <tspan fill="#fcd34d">机场A Auto</tspan>, DIRECT]</text>
+      <text x="826" y="250" fill="#7dd3fc">rule-providers:</text>
+      <text x="840" y="269" fill="#94a3b8">youtube: <tspan fill="#64748b">&lt;sub&gt;/r/youtube</tspan></text>
+    </g>
+
+    <rect x="1064" y="256" width="110" height="24" rx="12" fill="#0c1a26" stroke="#1f4d5c"/>
+    <text x="1119" y="272" font-size="11" fill="#5eead4" text-anchor="middle">4–8 KB 瘦配置</text>
+  </g>
+</svg>

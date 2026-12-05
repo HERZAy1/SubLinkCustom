@@ -1,0 +1,10 @@
+[Unit]
+Description=SubLinkCustom nightly data backup
+Documentation=file:///opt/sublink-custom/docs/deploy.md
+After=sublink-custom.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/sublink-custom/deploy/backup.sh --with-env
+Nice=10
+IOSchedulingClass=idle
