@@ -7,6 +7,7 @@
 ![Version](https://img.shields.io/badge/version-0.5.6-2ea043)
 ![Docker](https://img.shields.io/badge/docker-tommykon%2Fsublink--custom-0db7ed?logo=docker&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-987%20passing-2ea043)
+![License](https://img.shields.io/badge/license-MIT-2ea043)
 
 [5 分钟跑起来](#5-分钟跑起来docker) · [第一次登录](#第一次登录先做这三件事) · [加订阅](#第-1-步把机场订阅加进来) · [配分流](#第-2-步做一份分流配置) · [导入客户端](#第-3-步把链接导入客户端) · [日常维护](#日常维护) · [常见问题](#常见问题) · [进阶](#进阶可选)
 
@@ -287,7 +288,9 @@ scripts/       构建 / 打包 / 冒烟 / 自检    fixtures/     匿名化的�
 
 ## 许可
 
-本仓库暂未附带 `LICENSE` 文件，默认保留所有权利；二次分发或商用前请先联系作者。规则内容的使用请遵循上表中的上游许可。
+本项目代码以 [MIT](LICENSE) 协议发布，© 2026 HERZAy1。
+
+规则内容不在这份协议里：仓库只带规则清单和两个内置域名列表（`Microsoft 中国` / `Apple 中国`，取自客户端自带的 `GeoSite.dat`），真正的规则载荷是运行时从上游拉取的，使用请遵循[规则来源与署名](#规则来源与署名)里各自的许可。
 
 ---
 
