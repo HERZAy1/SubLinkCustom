@@ -1,21 +1,33 @@
-# Security Policy
+# 安全策略
 
-## Supported Versions
+## 支持范围
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+| 版本 | 是否接收安全更新 |
+| :--- | :--- |
+| 0.5.x | ✅ |
+| < 0.5 | ❌ |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## 报告漏洞
 
-## Reporting a Vulnerability
+**请不要开公开 issue**。优先用 GitHub 的私有漏洞报告（Security → Advisories → Report a vulnerability），或直接联系仓库作者。报告里请带上：
 
-Use this section to tell people how to report a vulnerability.
+- 版本号（面板左下角，或 `/healthz` 返回里的 `version`）
+- 复现步骤与实际影响（未授权访问、凭据泄露、命令执行…）
+- 涉及订阅端点的，把 token 打码后再贴
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+一般 3 天内回复；确认是问题的话，30 天内出修复版本并在 Release 说明里写清楚影响面。
+
+## 不在范围内
+
+- 需要先拿到面板口令或订阅 token 才能复现的问题
+- 第三方依赖本身的漏洞（请直接报给上游，我们跟着升级）
+- 部署方自己放宽的配置：明文 http 直接暴露公网、弱口令、关掉 TOTP、把 8080 裸奔
+- 机场侧的行为（限速、断流、轮换凭据导致订阅 400）
+
+## 信任边界
+
+- **面板**：口令用 scrypt 摘要落盘，会话 12 小时；可选 TOTP（多设备），「仅动态码」模式强制 HTTP 基本认证（`/sub` `/p` `/r` 豁免，客户端只用 token）。
+- **订阅端点**：`/sub/<token>`、`/p/<token>/<subId>`、`/r/<token>/<key>` 只认 32 字节随机 token，token 可随时轮换，旧链接立即失效。
+- **落盘**：订阅 URL 用 AES-256-GCM 加密，密钥是 `APP_SECRET`；接口与日志不回显明文。
+- **节点清单**：预览与「查看节点」只返回名称 / 协议 / 技术栈，不含服务器地址、端口与口令。
+- **登录/获取记录**：只存会话与 token 的短指纹（`shortHash`），不存凭据本身。

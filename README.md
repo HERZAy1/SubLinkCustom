@@ -275,6 +275,7 @@ scripts/       构建 / 打包 / 冒烟 / 自检    fixtures/     匿名化的�
 - 「仅动态码」模式会强制 HTTP 基本认证（`/sub` `/p` `/r` 豁免），登录接口全局限流 2 次/分钟。
 - TOTP 设备全部丢失时只能登服务器用 `dist/reset-security.mjs` 重置。
 - 仓库里不含任何真实机场凭据：`fixtures/` 的域名、口令、`hosts` 改写目标全是占位值。
+- 发现安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，别开公开 issue。
 
 ## 规则来源与署名
 
