@@ -956,6 +956,93 @@ describe('renderProfile — group name collisions', () => {
   });
 });
 
+/* ----------------------------- region groups ---------------------------- */
+
+describe('renderProfile — region groups carry their own nodes', () => {
+  const HK = '🇭🇰 香港';
+  const JP = '🇯🇵 日本';
+  const SG = '🇸🇬 新加坡';
+
+  it('selects the matching nodes itself in local mode instead of relying on filter', () => {
+    const { doc } = render(makeInput({ options: { mode: 'local' } }));
+    const hk = groupOf(doc, HK);
+    expect(hk.type).toBe('url-test');
+    expect(hk.proxies).toEqual(['机场A · 香港01']);
+    // The choice is already made: nothing is left for mihomo to filter (it would skip it).
+    expect(hk.filter).toBeUndefined();
+    expect(hk.use).toBeUndefined();
+    expect(groupOf(doc, JP).proxies).toEqual(['机场A · 日本01']);
+
+    // A region without a matching node emits no group at all — no empty groups, no dead rows.
+    expect(groupNames(doc)).not.toContain(SG);
+    expect(groupNames(doc)).not.toContain('🇹🇼 台湾');
+    expect(groupNames(doc)).not.toContain('🇺🇸 美国');
+
+    // Selectors only offer the region groups that actually exist.
+    expect(groupOf(doc, MAIN_NAME).proxies).toEqual([selectGroupName('机场A'), HK, JP, 'DIRECT']);
+    expect(groupOf(doc, appGroupName('📺 YouTube')).proxies).toContain(HK);
+    assertPolicyIntegrity(doc);
+  });
+
+  it('does the same in inline mode', () => {
+    const { doc } = render(makeInput({ options: { mode: 'inline' } }));
+    expect(groupOf(doc, HK).proxies).toEqual(['机场A · 香港01']);
+    expect(groupOf(doc, JP).proxies).toEqual(['机场A · 日本01']);
+    expect(groupOf(doc, HK).filter).toBeUndefined();
+    assertPolicyIntegrity(doc);
+  });
+
+  it('merges the matches of every subscription, in pool order', () => {
+    const { doc } = render(makeInput({
+      options: { mode: 'local' },
+      subscriptions: [sub('sub_1', '机场A'), sub('sub_2', '机场B', SECOND_NODES)],
+    }));
+    expect(groupOf(doc, SG).proxies).toEqual(['机场B · 新加坡01']);
+    expect(groupOf(doc, HK).proxies).toEqual(['机场A · 香港01']);
+    // Still a url-test group over its own nodes: it keeps probing and picks the fastest one.
+    expect(groupOf(doc, HK).interval).toBe(300);
+    expect(groupOf(doc, HK).tolerance).toBe(50);
+  });
+
+  it('matches region codes in any case, the way the built-in filters are written', () => {
+    const proxies: ProxyNode[] = [
+      { name: 'hk-01', type: 'ss', server: '1.1.1.1', port: 8388, cipher: 'aes-128-gcm', password: 'x' },
+      { name: 'JP02', type: 'ss', server: '2.2.2.2', port: 8388, cipher: 'aes-128-gcm', password: 'x' },
+      { name: '专线A', type: 'ss', server: '3.3.3.3', port: 8388, cipher: 'aes-128-gcm', password: 'x' },
+    ];
+    const { doc } = render(makeInput({
+      options: { mode: 'local' },
+      subscriptions: [sub('sub_1', '机场A', proxies)],
+    }));
+    expect(groupOf(doc, HK).proxies).toEqual(['机场A · hk-01']);
+    expect(groupOf(doc, JP).proxies).toEqual(['机场A · JP02']);
+    // A node whose name carries no region keyword belongs to no region group at all.
+    for (const name of [HK, JP]) {
+      expect(groupOf(doc, name).proxies).not.toContain('机场A · 专线A');
+    }
+    expect(groupNames(doc)).not.toContain(SG);
+  });
+
+  it('skips a region whose filter is not a valid regex and warns', () => {
+    const regions = DEFAULT_REGIONS.map((region) =>
+      region.key === 'hk' ? { ...region, filter: '香港(' } : { ...region },
+    );
+    const { result, doc } = render(makeInput({ options: { mode: 'local' }, regions }));
+    expect(groupNames(doc)).not.toContain(HK);
+    expect(result.warnings.some((warning) => warning.includes('筛选正则无效'))).toBe(true);
+    assertPolicyIntegrity(doc);
+  });
+
+  it('hands the pattern to mihomo in provider mode, now case-insensitively', () => {
+    const { doc } = render(makeInput());
+    const hk = groupOf(doc, HK);
+    // Thin mode keeps the nodes in a provider, so mihomo does the filtering itself.
+    expect(hk.proxies).toBeUndefined();
+    expect(hk.use).toEqual(['sub-sub1']);
+    expect(hk.filter).toBe(`(?i)${DEFAULT_REGIONS.find((region) => region.key === 'hk')?.filter ?? ''}`);
+  });
+});
+
 /* ------------------------------ empty pool ------------------------------ */
 
 describe('renderProfile — empty subscription pool', () => {

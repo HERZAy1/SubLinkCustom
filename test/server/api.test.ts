@@ -157,7 +157,7 @@ describe('auth', () => {
   it('exposes an unauthenticated health check', async () => {
     const response = await app.request('/healthz');
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ ok: true, version: '0.5.6' });
+    expect(await response.json()).toMatchObject({ ok: true, version: '0.5.7' });
   });
 });
 

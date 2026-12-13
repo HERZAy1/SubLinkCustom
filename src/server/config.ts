@@ -41,7 +41,7 @@ const envSchema = z.object({
   TRUST_PROXY: booleanish.default(false),
   /** 强制进入公网模式（明文 http 也对公网开放时才需要；https 的 PUBLIC_BASE_URL 会自动进）。 */
   PUBLIC_MODE: booleanish.default(false),
-  APP_VERSION: z.string().min(1).default('0.5.6'),
+  APP_VERSION: z.string().min(1).default('0.5.7'),
   /** 保留多少条原始拉取记录（超出按 `at` 淘汰最旧的）。 */
   FETCH_LOG_MAX: z.coerce.number().int().min(100).max(20000).default(FETCH_LOG_LIMITS.max),
   /** 保留多少条访客聚合（超出按 `lastAt` 淘汰）。 */

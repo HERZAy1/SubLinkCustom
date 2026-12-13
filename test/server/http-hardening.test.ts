@@ -339,7 +339,7 @@ describe('/healthz 匿名裁剪', () => {
   it('匿名只有 ok/version，没有 refresh/uptime', async () => {
     const response = await app.request('/healthz');
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ ok: true, version: '0.5.6' });
+    expect(await response.json()).toEqual({ ok: true, version: '0.5.7' });
   });
 
   it('带会话时返回完整结构（refresh 仍在）', async () => {
@@ -352,7 +352,7 @@ describe('/healthz 匿名裁剪', () => {
       refresh?: { pending: number };
     };
     expect(body.ok).toBe(true);
-    expect(body.version).toBe('0.5.6');
+    expect(body.version).toBe('0.5.7');
     expect(typeof body.uptime).toBe('number');
     expect(body.refresh).toBeDefined();
     expect(typeof body.refresh?.pending).toBe('number');
@@ -425,4 +425,3 @@ describe('deriveBaseUrl 的转发头信任', () => {
     ).toBe('https://slc.example.com');
   });
 });
-

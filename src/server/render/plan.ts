@@ -21,6 +21,7 @@
  */
 import { CORE_GROUP_NAMES } from '../../shared/constants';
 import { appGroupName, autoGroupName, selectGroupName } from '../../shared/groups';
+import { caseInsensitiveFilter, regionNodeNames } from '../../shared/regions';
 import type { Profile, ProfileGroup, RegionGroupConfig } from '../../shared/types';
 
 /** Probe URL shared by every generated url-test group. */
@@ -180,7 +181,28 @@ export function planProxyGroups(profile: Profile, ctx: PlanContext): GroupPlan {
   const enabledGroups = config.groups
     .filter((group) => group.enabled)
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
-  const emittedRegions = config.regions.filter(isEmittedRegion);
+  // Region groups are the only place where a node name decides membership. mihomo applies a
+  // group's `filter` to provider proxies only: a group listing nodes explicitly wraps them in
+  // a "compatible" provider and the filter is skipped, so in embedded modes (`local` /
+  // `inline`) the selection has to happen here or every region group would list the whole
+  // pool. A region that matches no node emits no group at all — mihomo rejects empty groups.
+  const regionNodes = new Map<string, string[]>();
+  const emittedRegions: RegionGroupConfig[] = [];
+  for (const region of config.regions) {
+    if (!isEmittedRegion(region)) continue;
+    if (!ctx.hasPool || !ctx.inline) {
+      emittedRegions.push(region);
+      continue;
+    }
+    const matched = regionNodeNames(region.filter, ctx.poolNames);
+    if (matched === null) {
+      warnings.push(`地区组「${region.name}」的筛选正则无效（${region.filter}），已跳过该组`);
+      continue;
+    }
+    if (matched.length === 0) continue;
+    regionNodes.set(region.key, matched);
+    emittedRegions.push(region);
+  }
   // Without nodes the region groups are skipped, so nothing may reference them.
   const regionNames = ctx.hasPool ? emittedRegions.map((region) => region.name) : [];
 
@@ -384,14 +406,18 @@ export function planProxyGroups(profile: Profile, ctx: PlanContext): GroupPlan {
 
   if (ctx.hasPool) {
     for (const region of emittedRegions) {
+      const nodes = regionNodes.get(region.key);
       groups.push({
         name: region.name,
         type: 'url-test',
-        [mode]: [...ctx.poolNames],
+        // Embedded modes ship the selection itself (see the note where `regionNodes` is
+        // filled); provider mode hands the pattern to mihomo, which applies it for us.
+        ...(nodes
+          ? { proxies: [...nodes] }
+          : { [mode]: [...ctx.poolNames], filter: caseInsensitiveFilter(region.filter) }),
         url: region.testUrl ?? DEFAULT_TEST_URL,
         interval: GROUP_INTERVAL,
         tolerance: GROUP_TOLERANCE,
-        filter: region.filter,
       });
     }
   }

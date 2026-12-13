@@ -4,7 +4,7 @@
 
 **把机场订阅拆成节点，配上你自己勾的 App 规则，重新拼成一份能直接导入客户端的 mihomo 配置。**
 
-![Version](https://img.shields.io/badge/version-0.5.6-2ea043)
+![Version](https://img.shields.io/badge/version-0.5.7-2ea043)
 ![Docker](https://img.shields.io/badge/docker-tommykon%2Fsublink--custom-0db7ed?logo=docker&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-987%20passing-2ea043)
 ![License](https://img.shields.io/badge/license-MIT-2ea043)
@@ -43,7 +43,7 @@ docker run -d --name sublink-custom -p 127.0.0.1:8080:8080 \
   -e APP_SECRET="$(openssl rand -hex 32)" \
   -v sublink-data:/var/lib/sublink-custom \
   --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
-  tommykon/sublink-custom:0.5.6
+  tommykon/sublink-custom:0.5.7
 
 # 2. 确认活着
 docker ps --filter name=sublink-custom
@@ -94,7 +94,7 @@ curl -fsS http://127.0.0.1:8080/healthz
 
 1. **基本信息**：起个名字，勾上「参与合并的订阅」（多份订阅会自动合并、去重、按订阅名加前缀分组）。
 2. **生成选项**：第一次先全部保持默认（瘦配置 / 自动去重 / 广告拦截），跑通再调。
-3. **地区组**：留常用的几个（香港 / 日本 / 新加坡 / 美国 / 台湾），过滤规则是作用在节点名上的正则。
+3. **地区组**：留常用的几个（香港 / 日本 / 新加坡 / 美国 / 台湾）。每个地区组按**节点名**筛节点——名字里带「香港 / HK」的才进香港组，不区分大小写；一个都没匹配上的地区组不会生成，名字里不带地区关键词的节点（比如「专线 01」）也不会进任何地区组。
 4. **应用组**：给每个 App 建一个组 → 选规则集（可搜索、可预览条目）→ **组名就是客户端里看到的代理组名**。
 5. **预览**：确认节点数、规则条数、分组数、去重数量、冲突数量，没问题再保存。
 6. **保存**：页面下方「订阅链接」出现一条 `…/sub/<token>`，点「复制」。
@@ -144,7 +144,7 @@ curl -fsS http://127.0.0.1:8080/healthz
 | 看谁登录过面板 | 设置 → 账号安全 → 登录记录 |
 | 备份 | `sh /opt/sublink-custom/deploy/backup.sh --with-env`（含 `APP_SECRET`，别只备份数据不备份它） |
 | 升级（systemd） | `sh /opt/sublink-custom/deploy/update.sh /tmp/<new>.tar.gz`，失败自动回滚 |
-| 升级（Docker） | `docker pull tommykon/sublink-custom:0.5.6 && docker compose up -d` |
+| 升级（Docker） | `docker pull tommykon/sublink-custom:0.5.7 && docker compose up -d` |
 | 看日志 | `journalctl -u sublink-custom -f` 或 `docker logs -f sublink-custom` |
 
 ## 常见问题
